@@ -1,16 +1,14 @@
-# rag_pipeline.py
-
-def load_knowledge_base():
-    pass
+from langchain_community.document_loaders import TextLoader
 
 
-def split_documents():
-    pass
+def load_knowledge_base(file_path: str = "data/patient_faq.md"):
+    loader = TextLoader(file_path, encoding="utf-8")
+    documents = loader.load()
+    return documents
 
 
-def create_vector_store():
-    pass
+if __name__ == "__main__":
+    docs = load_knowledge_base()
 
-
-def retrieve_context(query):
-    pass
+    print(f"Loaded documents: {len(docs)}")
+    print(docs[0].page_content[:500])
