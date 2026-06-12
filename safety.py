@@ -31,3 +31,15 @@ def check_medical_risk(user_question: str) -> dict:
         "matched_keyword": None,
         "message": None,
     }
+if __name__ == "__main__":
+    test_questions = [
+        "I have a mild headache. What can I do?",
+        "Can I stop taking medication if I feel better?",
+        "I have chest pain and difficulty breathing.",
+    ]
+
+    for question in test_questions:
+        result = check_medical_risk(question)
+        print("Question:", question)
+        print("Result:", result)
+        print("-" * 50)
