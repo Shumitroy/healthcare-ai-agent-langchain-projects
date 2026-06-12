@@ -16,11 +16,29 @@ def build_context(retrieved_results, threshold=1.2):
 
     return best_doc.page_content
 
+def rewrite_query_with_memory(question: str) -> str:
+    history = memory.get_history()
+
+    if len(history) == 0:
+        return question
+
+    last_user_messages = [
+        msg["content"] for msg in history
+        if msg["role"] == "user"
+    ]
+
+    if len(last_user_messages) == 0:
+        return question
+
+    previous_question = last_user_messages[-1]
+
+    return previous_question + " " + question
 
 def answer_question(question: str) -> dict:
     memory.add_user_message(question)
     risk_result = run_safety_check(question)
-    retrieved_results = run_retrieval(question)
+    retrieval_query = rewrite_query_with_memory(question)
+    retrieved_results = run_retrieval(retrieval_query)
     context = build_context(retrieved_results)
 
     result = build_answer(question, risk_result, context)
