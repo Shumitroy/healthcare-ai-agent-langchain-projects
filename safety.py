@@ -9,6 +9,7 @@ RISK_KEYWORDS = [
     "confusion",
     "stop taking medication",
     "stop medication",
+    "stop taking my medication",
 ]
 
 
