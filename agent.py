@@ -45,7 +45,13 @@ def answer_question(question: str) -> dict:
     context = build_context(retrieved_results)
 
     result = build_answer(question, risk_result, context)
-    short_answer = result["answer"].split("\n\n")[0]
+    short_answer = (
+        result["answer"]
+        .replace("Based on the provided FAQ:\n\n", "")
+        .split(".")[0]
+        + "."
+    )
+    
     memory.add_agent_message(short_answer)
     return result
 
