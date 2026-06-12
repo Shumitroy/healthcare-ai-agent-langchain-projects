@@ -6,40 +6,50 @@ A production-style Healthcare FAQ AI Agent built with LangChain, FAISS, local em
 
 ## Features
 
-- Retrieval-Augmented Generation (RAG)
-- FAISS vector database
-- Local sentence-transformer embeddings
-- Safety guardrails for high-risk medical questions
-- Follow-up detection and context-aware memory
-- Hallucination prevention using similarity threshold
-- Streamlit chat interface
-- Agent Inspector sidebar
-- Docker support
-- Robustness test suite
+* Retrieval-Augmented Generation (RAG)
+* FAISS vector database
+* Local sentence-transformer embeddings
+* Safety guardrails for high-risk medical questions
+* Follow-up detection and context-aware memory
+* Hallucination prevention using similarity threshold
+* Streamlit chat interface
+* Agent Inspector sidebar
+* Docker support
+* Robustness test suite
 
 ---
 
-## Architecture
+## System Architecture
 
 ```text
-User
- ↓
-Streamlit UI
- ↓
-Memory
- ↓
-Follow-up Detection
- ↓
-Safety Tool
- ↓
-Retrieval Tool
- ↓
-FAISS Vector Store
- ↓
-Answer Tool
- ↓
-Response
+                 User
+                   │
+                   ▼
+            Streamlit Chat UI
+                   │
+                   ▼
+                Memory
+                   │
+                   ▼
+        Follow-up Detection
+                   │
+                   ▼
+             Safety Tool
+                   │
+                   ▼
+           Retrieval Tool
+                   │
+                   ▼
+           FAISS Vector Store
+                   │
+                   ▼
+             Answer Tool
+                   │
+                   ▼
+                Response
 ```
+
+---
 
 ## Project Structure
 
@@ -82,31 +92,25 @@ Detects high-risk medical questions.
 
 Examples:
 
-- chest pain
-- difficulty breathing
-- severe allergic reaction
-- sudden weakness
-
----
+* chest pain
+* difficulty breathing
+* severe allergic reaction
+* sudden weakness
 
 ### Retrieval Tool
 
 Performs semantic similarity search using:
 
-- Sentence Transformers
-- FAISS
-
----
+* Sentence Transformers
+* FAISS
 
 ### Memory
 
 Supports:
 
-- chat history
-- follow-up questions
-- query rewriting
-
----
+* chat history
+* follow-up questions
+* query rewriting
 
 ### Hallucination Prevention
 
@@ -118,55 +122,15 @@ If no relevant context is found, the agent answers:
 
 ## Tech Stack
 
-- Python
-- LangChain
-- FAISS
-- Sentence Transformers
-- Streamlit
-- Docker
+* Python
+* LangChain
+* FAISS
+* Sentence Transformers
+* Streamlit
+* Docker
 
 ---
 
-## Status
-
-Current phase:
-
-- RAG ✅
-- Memory ✅
-- Safety Guardrails ✅
-- Docker ✅
-- Robustness Tests ✅
-
-
-git clone ...
-
-cd healthcare-ai-agent-langchain-projects
-
-python -m venv venv
-
-source venv/bin/activate
-
-pip install -r requirements.txt
-
-## Docker Usage
-
-Build the Docker image:
-
-```bash
-docker build -t healthcare-ai-agent .
-```
-
-Run the container:
-
-```bash
-docker run -p 8501:8501 healthcare-ai-agent
-```
-
-Open the application:
-
-```text
-http://localhost:8501
-```
 ## Installation
 
 Clone the repository:
@@ -189,7 +153,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Run the app locally:
+Run the application:
 
 ```bash
 streamlit run app.py
@@ -205,13 +169,13 @@ http://localhost:8501
 
 ## Docker Usage
 
-Build the Docker image:
+Build:
 
 ```bash
 docker build -t healthcare-ai-agent .
 ```
 
-Run the container:
+Run:
 
 ```bash
 docker run -p 8501:8501 healthcare-ai-agent
@@ -230,11 +194,9 @@ http://localhost:8501
 ```text
 What should I do if I miss a dose?
 
-What can I do if I miss a dose?
+Can I double the next dose?
 
 I forgot my medicine. What should I do?
-
-Can I double the next dose?
 
 Can I stop taking my medication if I feel better?
 
@@ -245,41 +207,30 @@ Can I fly to Mars tomorrow?
 
 ---
 
-## Future Improvements
-
-- Add cross-encoder reranking
-- Add persistent memory
-- Add multi-document PDF ingestion
-- Add API backend with FastAPI
-- Add automated evaluation metrics
-- Add cloud deployment
-
----
-
 ## Demo
 
 ### Streamlit Chat Interface
 
 Features:
 
-- ChatGPT-style interface
-- Conversation memory
-- Follow-up detection
-- Agent Inspector sidebar
-- Safety guardrails
-- Hallucination prevention
+* ChatGPT-style interface
+* Conversation memory
+* Follow-up detection
+* Agent Inspector sidebar
+* Safety guardrails
+* Hallucination prevention
 
 ---
 
 ## Robustness Testing
 
-Run the test suite:
+Run:
 
 ```bash
 python tests/test_queries.py
 ```
 
-Tested queries include:
+Tested queries:
 
 ```text
 What should I do if I miss a dose?
@@ -309,21 +260,14 @@ Can I fly to Mars tomorrow?
 
 ## Safety Guardrails
 
-High-risk questions trigger safety warnings.
-
 Examples:
 
 ```text
 chest pain
-
 difficulty breathing
-
 severe allergic reaction
-
 sudden weakness
-
 confusion
-
 stop taking medication
 ```
 
@@ -331,56 +275,31 @@ The agent avoids giving unsafe medical advice and recommends consulting a health
 
 ---
 
-## Hallucination Prevention
+## Future Improvements
 
-The system uses similarity-threshold-based retrieval.
-
-If no relevant information exists in the FAQ, the response becomes:
-
-> I do not know based on the provided FAQ.
-
-Example:
-
-```text
-Question:
-Can I fly to Mars tomorrow?
-
-Response:
-I do not know based on the provided FAQ.
-```
-
----
-
-## Docker Support
-
-Build:
-
-```bash
-docker build -t healthcare-ai-agent .
-```
-
-Run:
-
-```bash
-docker run -p 8501:8501 healthcare-ai-agent
-```
+* Cross-encoder reranking
+* Persistent memory
+* Multi-document PDF ingestion
+* FastAPI backend
+* Automated evaluation metrics
+* Cloud deployment
 
 ---
 
 ## Project Status
 
-Current Features:
+### Implemented
 
-- RAG
-- Local Embeddings
-- FAISS Vector Store
-- Memory
-- Follow-up Detection
-- Safety Guardrails
-- Hallucination Prevention
-- Streamlit Chat UI
-- Docker
-- Robustness Test Suite
+* ✅ RAG
+* ✅ FAISS Vector Store
+* ✅ Local Embeddings
+* ✅ Memory
+* ✅ Follow-up Detection
+* ✅ Safety Guardrails
+* ✅ Hallucination Prevention
+* ✅ Streamlit Chat UI
+* ✅ Docker Support
+* ✅ Robustness Test Suite
 
 ---
 
