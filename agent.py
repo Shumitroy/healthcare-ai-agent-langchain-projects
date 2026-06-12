@@ -17,6 +17,9 @@ def build_context(retrieved_results, threshold=1.2):
     return best_doc.page_content
 
 def rewrite_query_with_memory(question: str) -> str:
+    if not is_follow_up(question):
+        return question
+    
     history = memory.get_history()
 
     if len(history) == 0:
@@ -46,6 +49,24 @@ def answer_question(question: str) -> dict:
     memory.add_agent_message(short_answer)
     return result
 
+def is_follow_up(question: str) -> bool:
+    follow_up_words = [
+        "it",
+        "that",
+        "this",
+        "double",
+        "again",
+        "same",
+        "also"
+    ]
+
+    question = question.lower()
+
+    for word in follow_up_words:
+        if word in question:
+            return True
+
+    return False
 
 if __name__ == "__main__":
     question = "Can I stop taking my medication if I feel better?"
