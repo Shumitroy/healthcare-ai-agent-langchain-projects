@@ -25,10 +25,26 @@ def create_vector_store(chunks):
     vector_store = FAISS.from_documents(chunks, embeddings)
     return vector_store
 
+def retrieve_context(query, vector_store, k=3):
+    results = vector_store.similarity_search(query, k=k)
+    return results
+
 if __name__ == "__main__":
+
     docs = load_knowledge_base()
+
     chunks = split_documents(docs)
+
     vector_store = create_vector_store(chunks)
 
-    print(f"Number of chunks: {len(chunks)}")
-    print("FAISS vector store created successfully.")
+    query = "Can I stop taking my medication if I feel better?"
+
+    results = retrieve_context(query, vector_store)
+
+    print(f"Retrieved chunks: {len(results)}")
+    print("-"*50)
+
+    for i, doc in enumerate(results):
+        print(f"Chunk {i+1}")
+        print(doc.page_content)
+        print("-"*50)
