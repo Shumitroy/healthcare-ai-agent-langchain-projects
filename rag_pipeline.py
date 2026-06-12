@@ -2,19 +2,21 @@ from langchain_community.document_loaders import TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
-
+from langchain_text_splitters import MarkdownHeaderTextSplitter
 
 def load_knowledge_base(file_path: str = "data/patient_faq.md"):
     loader = TextLoader(file_path, encoding="utf-8")
     documents = loader.load()
     return documents
 def split_documents(documents):
-    text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=150,
-        chunk_overlap=20
+    markdown_splitter = MarkdownHeaderTextSplitter(
+        headers_to_split_on=[
+            ("##", "section"),
+            ("###", "question"),
+        ]
     )
 
-    chunks = text_splitter.split_documents(documents)
+    chunks = markdown_splitter.split_text(documents[0].page_content)
 
     return chunks
 
