@@ -221,6 +221,7 @@ Features:
 * Hallucination prevention
 
 ---
+![App Demo](images/demo.png)
 
 ## Robustness Testing
 
