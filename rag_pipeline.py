@@ -10,8 +10,8 @@ def load_knowledge_base(file_path: str = "data/patient_faq.md"):
     return documents
 def split_documents(documents):
     text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=300,
-        chunk_overlap=50
+        chunk_size=150,
+        chunk_overlap=20
     )
 
     chunks = text_splitter.split_documents(documents)
@@ -25,8 +25,8 @@ def create_vector_store(chunks):
     vector_store = FAISS.from_documents(chunks, embeddings)
     return vector_store
 
-def retrieve_context(query, vector_store, k=3):
-    results = vector_store.similarity_search(query, k=k)
+def retrieve_context(query, vector_store, k=1):
+    results = vector_store.similarity_search_with_score(query, k=k)
     return results
 
 if __name__ == "__main__":

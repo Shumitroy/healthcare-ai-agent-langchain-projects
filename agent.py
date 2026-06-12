@@ -7,8 +7,16 @@ from rag_pipeline import (
 from safety import check_medical_risk
 
 
-def build_context(retrieved_docs):
-    return "\n\n".join(doc.page_content for doc in retrieved_docs)
+def build_context(retrieved_results, threshold=1.2):
+    if len(retrieved_results) == 0:
+        return None
+
+    best_doc, best_score = retrieved_results[0]
+
+    if best_score > threshold:
+        return None
+
+    return best_doc.page_content
 
 
 def answer_question(question: str) -> dict:
@@ -20,6 +28,14 @@ def answer_question(question: str) -> dict:
     retrieved_docs = retrieve_context(question, vector_store)
 
     context = build_context(retrieved_docs)
+
+    if context is None:
+        return {
+        "question": question,
+        "is_high_risk": risk_result["is_high_risk"],
+        "matched_keyword": risk_result["matched_keyword"],
+        "answer": "I do not know based on the provided FAQ."
+        }
 
     if risk_result["is_high_risk"]:
         answer = risk_result["message"] + "\n\nRelevant FAQ context:\n" + context
