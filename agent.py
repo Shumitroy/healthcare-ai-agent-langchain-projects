@@ -14,7 +14,29 @@ def build_context(retrieved_results, threshold=1.2):
     if best_score > threshold:
         return None
 
-    return best_doc.page_content
+    content = best_doc.page_content
+
+    lines = content.split("\n")
+
+    clean_lines = []
+
+    for line in lines:
+        line = line.strip()
+
+        if line.startswith("#"):
+            continue
+
+        if line == "":
+            continue
+
+        clean_lines.append(line)
+
+    cleaned_context = "\n".join(clean_lines)
+
+    if cleaned_context.strip() == "":
+        return None
+
+    return cleaned_context
 
 
 def answer_question(question: str) -> dict:
@@ -24,7 +46,8 @@ def answer_question(question: str) -> dict:
     context = build_context(retrieved_results)
 
     result = build_answer(question, risk_result, context)
-    memory.add_agent_message(result["answer"])
+    short_answer = result["answer"].split("\n\n")[0]
+    memory.add_agent_message(short_answer)
     return result
 
 
