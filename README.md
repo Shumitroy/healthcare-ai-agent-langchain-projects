@@ -1,6 +1,6 @@
 # 🏥 Healthcare FAQ AI Agent
 
-A production-style Healthcare FAQ AI Agent built with LangChain, FAISS, local embeddings, memory, safety guardrails, and Streamlit.
+A Healthcare FAQ AI Agent built with LangChain, FAISS, local embeddings, memory, safety guardrails, and Streamlit. It also includes an MCP server, so Claude can search the same FAQ.
 
 ---
 
@@ -14,6 +14,7 @@ A production-style Healthcare FAQ AI Agent built with LangChain, FAISS, local em
 * Hallucination prevention using similarity threshold
 * Streamlit chat interface
 * Agent Inspector sidebar
+* MCP server with three tools for Claude
 * Docker support
 * Robustness test suite
 
@@ -60,6 +61,9 @@ healthcare-ai-agent-langchain-projects/
 ├── agent.py
 ├── rag_pipeline.py
 ├── safety.py
+├── mcp_server.py
+├── build_index.py
+├── MCP_README.md
 ├── requirements.txt
 ├── Dockerfile
 ├── .dockerignore
@@ -78,6 +82,7 @@ healthcare-ai-agent-langchain-projects/
 ├── tests/
 │   └── test_queries.py
 │
+├── images/
 ├── logs/
 └── notebooks/
 ```
@@ -126,6 +131,7 @@ If no relevant context is found, the agent answers:
 * LangChain
 * FAISS
 * Sentence Transformers
+* MCP Python SDK (FastMCP)
 * Streamlit
 * Docker
 
@@ -136,7 +142,7 @@ If no relevant context is found, the agent answers:
 Clone the repository:
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Shumitroy/healthcare-ai-agent-langchain-projects
 cd healthcare-ai-agent-langchain-projects
 ```
 
@@ -144,7 +150,7 @@ Create and activate a virtual environment:
 
 ```bash
 python3 -m venv venv
-source venv/bin/activate
+source venv/bin/activate        # Windows: venv\Scripts\activate
 ```
 
 Install dependencies:
@@ -225,7 +231,10 @@ Features:
 
 ## MCP Server
 
-Claude can search this FAQ through an MCP server. See [MCP_README.md](MCP_README.md).
+Claude can search this FAQ through an MCP server. See [MCP_README.md](MCP_README.md)
+for setup and how to connect it.
+
+![MCP Inspector running search_faq](images/mcp-inspector.png)
 
 ---
 
@@ -306,6 +315,7 @@ The agent avoids giving unsafe medical advice and recommends consulting a health
 * ✅ Hallucination Prevention
 * ✅ Streamlit Chat UI
 * ✅ Docker Support
+* ✅ MCP Server
 * ✅ Robustness Test Suite
 
 ---
