@@ -20,11 +20,15 @@ def split_documents(documents):
 
     return chunks
 
-def create_vector_store(chunks):
-    embeddings = HuggingFaceEmbeddings(
+def get_embeddings():
+    # One shared place for the model name. The index must be searched with
+    # the same embedding model that built it.
+    return HuggingFaceEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2"
     )
-    vector_store = FAISS.from_documents(chunks, embeddings)
+
+def create_vector_store(chunks):
+    vector_store = FAISS.from_documents(chunks, get_embeddings())
     return vector_store
 
 def retrieve_context(query, vector_store, k=1):
