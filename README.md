@@ -223,6 +223,12 @@ Features:
 ---
 ![App Demo](images/demo.png)
 
+## MCP Server
+
+Claude can search this FAQ through an MCP server. See [MCP_README.md](MCP_README.md).
+
+---
+
 ## Robustness Testing
 
 Run:

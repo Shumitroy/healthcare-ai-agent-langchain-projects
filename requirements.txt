@@ -9,3 +9,4 @@ torch
 torchvision
 python-dotenv
 pypdf
+mcp>=1.30,<2
